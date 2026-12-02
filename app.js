@@ -225,12 +225,11 @@ function render() {
     const article = document.createElement('article');
     article.dataset.message = item.id;
     if (item.mine) article.className = 'mine';
-    const bubble = messageBubble(item);
     const actions = document.createElement('div');
     actions.className = 'actions';
     actions.setAttribute('role', 'toolbar');
     actions.setAttribute('aria-label', 'Message actions');
-    article.append(bubble, actions);
+    article.append(messageAvatar(item), messageBubble(item), actions);
     button('Reply', () => beginReply(item), actions).setAttribute('aria-label', 'Reply');
     button('Reply in thread', () => openThread(item), actions).setAttribute('aria-label', 'Reply in thread');
     if (item.source === 'Viktor app') {
@@ -302,6 +301,15 @@ function render() {
   }
   container.scrollTop = scroll;
   updateJump();
+}
+function messageAvatar(item) {
+  const avatar = document.createElement('img');
+  avatar.className = 'message-avatar';
+  avatar.src = item.mine ? 'assets/account.svg' : 'assets/viktor.webp';
+  avatar.alt = item.mine ? 'You' : 'Viktor';
+  avatar.width = 20;
+  avatar.height = 20;
+  return avatar;
 }
 function messageBubble(item) {
   const bubble = document.createElement('div');
@@ -376,7 +384,7 @@ function threadMessage(item, parent) {
     mention.setAttribute('aria-label', "Open " + item.name + "'s profile");
     bubble.firstElementChild.prepend(mention, ' ');
   }
-  row.append(bubble);
+  row.append(messageAvatar(item), bubble);
   parent.append(row);
 }
 function beginReply(item) {

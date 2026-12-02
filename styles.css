@@ -491,6 +491,14 @@ article:hover .actions,article:focus-within .actions,.actions:has([aria-expanded
 .replies{height:28px;width:min(calc(100% + 16px),610px);padding:0 8px;margin-left:-8px;margin-bottom:4px;border-radius:7px}
 main:has(#pane:not([hidden])) #messages .replies{width:min(610px,calc((100% + 10px) * 5 / 6 + 16px))}
 .replies:hover,.replies:focus-visible{background:#f4f4f5}
+
+.message-avatar{display:block;border-radius:50%;object-fit:cover}
+article:not(.mine)>.message-avatar{position:absolute;inset-block-start:4px;inset-inline-start:0}
+article.mine>.message-avatar{margin:0 0 4px auto}
+#messages article:not(.mine)>.message-avatar{inset-inline-start:-24px}
+#messages article ~ article{margin-top:16px}
+#messages article.mine .actions{top:-4px;right:26px}
+.thread-message:not(.mine){padding-inline-start:28px}
 #title #filter{border-radius:8px}
 #title #filter svg{width:14px;height:14px}
 #threadToolbar>#threadContents{font-weight:500;line-height:20px}
