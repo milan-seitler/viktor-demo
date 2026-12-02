@@ -80,7 +80,7 @@ nav [data-nav="Integrations"]{margin-top:5px}
 #projects .project-footer button:before{content:"◇";border:0}
 #projects button[aria-current=true]{background:#e2e2e5;color:#18181b}
 #projects button:first-child{height:44px;font-weight:650}
-#projects button:first-child:before,#title:before,.replies:before{content:"Ⅴ";background:linear-gradient(150deg,#e3b6b7,#a17af9 34%,#6e3bfa 72%,#36148b);color:white;font-weight:950;border:none;display:inline-grid;place-items:center;border-radius:6px;vertical-align:middle;box-shadow:0 1px 3px #35206428}
+#projects button:first-child:before,#title:before{content:"Ⅴ";background:linear-gradient(150deg,#e3b6b7,#a17af9 34%,#6e3bfa 72%,#36148b);color:white;font-weight:950;border:none;display:inline-grid;place-items:center;border-radius:6px;vertical-align:middle;box-shadow:0 1px 3px #35206428}
 #projects button:first-child:before{height:28px;width:28px;font-size:23px}
 main{margin:8px 8px 0 0;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;overflow:hidden}
 header{height:48px;padding:0 16px;gap:10px}
@@ -102,7 +102,6 @@ article{position:relative;margin:0 0 8px}
 article:hover .actions,article:focus-within .actions{opacity:1}
 .actions button{padding:5px 7px}
 .replies{display:block;margin:0 0 9px;padding:1px 12px;text-align:left;color:#62636f;font-size:13px}
-.replies:before{height:18px;width:18px;margin-right:8px;font-size:14px}
 .suggest{margin:16px 0 7px;gap:6px}
 .suggest button{font-size:12px;padding:8px 10px}
 .suggest button:before{content:"↗";margin-right:7px}
@@ -141,8 +140,8 @@ nav span>svg{width:22px;height:22px}
 nav [data-nav="Activity"] span{position:relative}
 nav [data-nav="Activity"] span:after{content:"";position:absolute;right:4px;top:3px;width:6px;height:6px;background:#27272a;border-radius:50%}
 nav .workspace{background:white url(assets/workspace.svg) center/contain no-repeat}
-nav .account{background:#e2e2e5 url(assets/account.svg) center/cover no-repeat}
-#projects button:first-child:before,#title:before,.replies:before{content:"";background:transparent url(assets/viktor-icon.svg) center/contain no-repeat;box-shadow:none}
+nav .account{background:#e2e2e5 url(assets/account.jpg) center/cover no-repeat}
+#projects button:first-child:before,#title:before{content:"";background:transparent url(assets/viktor-icon.svg) center/contain no-repeat;box-shadow:none}
 #filter:before,.divider span:before{content:"";display:inline-block;vertical-align:-3px;width:16px;height:16px;margin-right:6px;background:url(assets/slack.svg) center/contain no-repeat}
 .divider span:before{width:12px;height:12px}
 #details svg,#attach svg,#dictate svg,#send svg{display:block;width:17px;height:17px}
@@ -352,7 +351,7 @@ main:has(.thread-split){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .thread-mention{background:#e4e4e7;border-radius:4px;padding:1px 4px}
 
 :root{--viktor-avatar:url("assets/viktor.webp")}
-#projects>button:first-of-type:before,.replies:before{background-image:var(--viktor-avatar)}
+#projects>button:first-of-type:before{background-image:var(--viktor-avatar)}
 #title:before{display:none}
 #title{margin:0 auto 0 0}
 #title #filter{min-width:0;height:32px;gap:8px;padding:0 4px;border:0;border-radius:6px;color:#27272a;font-size:14px;font-weight:500;line-height:20px}
@@ -365,7 +364,8 @@ nav [data-nav="Referral program"] span{margin-bottom:0}
 nav [data-nav="Activity"] span:after{display:none}
 nav [data-nav="Jobs"] span{margin-bottom:2px}
 .replies{display:flex;align-items:center;gap:6px;padding:0;margin:0 0 8px;height:24px;position:relative}
-.replies:before{flex:none;margin-right:2px}
+.reply-avatars{display:flex;flex:none;gap:2px;margin-inline-end:2px}
+.reply-avatars>.message-avatar{width:18px;height:18px}
 .replies:after{content:"";width:8px;height:8px;margin-left:auto;margin-right:6px;border-right:1px solid currentColor;border-top:1px solid currentColor;transform:rotate(45deg) scale(.75)}
 .reply-count{color:#7146d4;font-weight:500}
 .reply-age{color:#63636d}
@@ -427,7 +427,7 @@ main:has(#pane:not([hidden])) #composer{width:calc(100% - 24px)}
 #pane.thread-open .suggest a{display:inline-flex;align-items:center;gap:8px;padding:3px 11px;font-weight:500;line-height:20px}
 .thread-suggestion:before{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2362636f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%203h6v6m0-6-9%209m-1-7H5a2%202%200%200%200-2%202v12a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-6%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 .thread-mention{white-space:nowrap}
-.thread-mention:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;background:url(assets/account.svg) center/cover no-repeat}
+.thread-mention:before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;background:url(assets/account.jpg) center/cover no-repeat}
 .thread-message ol{padding-left:20.3px;margin:0}
 .thread-message li{padding-left:1.45px}
 .thread-message li:not(:last-child){margin-bottom:4.35px}
@@ -492,13 +492,18 @@ article:hover .actions,article:focus-within .actions,.actions:has([aria-expanded
 main:has(#pane:not([hidden])) #messages .replies{width:min(610px,calc((100% + 10px) * 5 / 6 + 16px))}
 .replies:hover,.replies:focus-visible{background:#f4f4f5}
 
-.message-avatar{display:block;border-radius:50%;object-fit:cover}
-article:not(.mine)>.message-avatar{position:absolute;inset-block-start:4px;inset-inline-start:0}
-article.mine>.message-avatar{margin:0 0 4px auto}
+.message-avatar{border-radius:6px;object-fit:cover}
+article>.message-avatar{position:absolute}
+#messages article>.message-avatar{inset-block-start:4px}
+article:not(.mine)>.message-avatar{inset-inline-start:0}
+article.mine{padding-inline-end:28px}
+article.mine>.message-avatar{inset-inline-end:0}
 #messages article:not(.mine)>.message-avatar{inset-inline-start:-24px}
 #messages article ~ article{margin-top:16px}
-#messages article.mine .actions{top:-4px;right:26px}
+#messages article.mine .bubble{max-width:85%}
+#messages article.mine .actions{right:22px}
 .thread-message:not(.mine){padding-inline-start:28px}
+.thread-message>.message-avatar{inset-block-end:0}
 #title #filter{border-radius:8px}
 #title #filter svg{width:14px;height:14px}
 #threadToolbar>#threadContents{font-weight:500;line-height:20px}

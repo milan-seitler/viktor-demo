@@ -229,7 +229,7 @@ function render() {
     actions.className = 'actions';
     actions.setAttribute('role', 'toolbar');
     actions.setAttribute('aria-label', 'Message actions');
-    article.append(messageAvatar(item), messageBubble(item), actions);
+    article.append(messageAvatar(item.mine), messageBubble(item), actions);
     button('Reply', () => beginReply(item), actions).setAttribute('aria-label', 'Reply');
     button('Reply in thread', () => openThread(item), actions).setAttribute('aria-label', 'Reply in thread');
     if (item.source === 'Viktor app') {
@@ -267,13 +267,19 @@ function render() {
     if (item.replies.length) {
       const count = item.replies.length;
       const replies = button('', () => openThread(item), container);
+      const avatars = document.createElement('span');
+      avatars.className = 'reply-avatars';
+      const senders = new Set(item.replies.map(reply => Boolean(reply.mine)));
+      for (const mine of [false, true]) {
+        if (senders.has(mine)) avatars.append(messageAvatar(mine));
+      }
       const label = document.createElement('span');
       label.className = 'reply-count';
       label.textContent = count + (count === 1 ? ' reply' : ' replies');
       const age = document.createElement('span');
       age.className = 'reply-age';
       if (threadDetails[item.id]) age.textContent = '8d ago';
-      replies.append(label, age);
+      replies.append(avatars, label, age);
       replies.className = 'replies';
     }
     if (item.id === 'web') {
@@ -302,11 +308,11 @@ function render() {
   container.scrollTop = scroll;
   updateJump();
 }
-function messageAvatar(item) {
+function messageAvatar(mine) {
   const avatar = document.createElement('img');
   avatar.className = 'message-avatar';
-  avatar.src = item.mine ? 'assets/account.svg' : 'assets/viktor.webp';
-  avatar.alt = item.mine ? 'You' : 'Viktor';
+  avatar.src = mine ? 'assets/account.jpg' : 'assets/viktor.webp';
+  avatar.alt = mine ? 'You' : 'Viktor';
   avatar.width = 20;
   avatar.height = 20;
   return avatar;
@@ -384,7 +390,7 @@ function threadMessage(item, parent) {
     mention.setAttribute('aria-label', "Open " + item.name + "'s profile");
     bubble.firstElementChild.prepend(mention, ' ');
   }
-  row.append(messageAvatar(item), bubble);
+  row.append(messageAvatar(item.mine), bubble);
   parent.append(row);
 }
 function beginReply(item) {
