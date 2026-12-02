@@ -1,0 +1,16 @@
+<!-- The production tab icon: the in-app ViktorAvatar tile (web-chat
+     viktor-avatar.tsx), same gradient and V, with the same rounded-[25%]
+     corner (rx 128 on this 512 grid) and transparent corners. -->
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="brand-gradient" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(280.267 -80.7933) rotate(90) scale(634.32 737.314)">
+      <stop stop-color="#FFF3E3" />
+      <stop offset="0.0546736" stop-color="#FFBD9E" />
+      <stop offset="0.408654" stop-color="#9580FF" />
+      <stop offset="0.8" stop-color="#7749FF" />
+      <stop offset="1" stop-color="#1E0079" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#brand-gradient)" />
+  <path d="M124.9 99.125H221.8C224.65 99.125 226.55 101.025 226.55 103.875V306.225H243.022C271.522 306.225 285.45 291.025 285.45 260.625V103.875C285.45 101.025 287.35 99.125 290.2 99.125H387.1C389.95 99.125 391.85 101.025 391.85 103.875V288.175C391.85 355.625 324.4 407.875 235.1 407.875H124.9C122.05 407.875 120.15 405.975 120.15 403.125V103.875C120.15 101.025 122.05 99.125 124.9 99.125Z" fill="white" />
+</svg>
